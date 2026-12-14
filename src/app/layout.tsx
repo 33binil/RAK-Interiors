@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Marcellus, Jost } from "next/font/google";
+import SmoothScrollProvider from "./SmoothScrollProvider";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -37,7 +39,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${marcellus.variable} ${jost.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
     </html>
   );
 }
