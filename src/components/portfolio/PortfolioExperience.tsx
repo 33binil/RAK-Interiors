@@ -237,11 +237,6 @@ export default function PortfolioExperience({ projects }: Props) {
     <div ref={rootRef} className="ab-root pf-root">
       {/* ================= HERO ================= */}
       <section className="ab-hero" aria-labelledby="pf-hero-title">
-        <nav className="ab-breadcrumb container" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span>Portfolio</span>
-        </nav>
 
         <div className="ab-hero-card">
           <img className="ab-hero-img" src={HERO_IMAGE} alt="Lit display joinery and media wall by RAK Interiors" />
