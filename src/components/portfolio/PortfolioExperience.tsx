@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PortfolioProject } from "@/data/portfolio";
@@ -183,8 +184,14 @@ export default function PortfolioExperience({ projects }: Props) {
 
   /* Page grows when more projects load: keep pinned sections and triggers in sync */
   useEffect(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 60);
-    return () => window.clearTimeout(id);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
   }, [visibleCount]);
 
   /* ---------- Lightbox ---------- */
@@ -294,7 +301,13 @@ export default function PortfolioExperience({ projects }: Props) {
                   aria-label={`View ${p.title} — ${p.images.length} photos`}
                 >
                   <div className="pf-card-frame">
-                    <img src={p.cover} alt={p.title} loading={i < PAGE_SIZE ? "eager" : "lazy"} />
+                    <Image
+                      src={p.cover}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      loading={i < PAGE_SIZE ? "eager" : "lazy"}
+                    />
                     <span className="pf-card-index">{String(i + 1).padStart(2, "0")}</span>
                     <span className="pf-card-view" aria-hidden="true">View</span>
                   </div>
@@ -323,7 +336,11 @@ export default function PortfolioExperience({ projects }: Props) {
               <button
                 type="button"
                 className="pf-more-btn"
-                onClick={() => setVisibleCount((c) => Math.min(c + PAGE_SIZE, projects.length))}
+                onClick={() =>
+                  startTransition(() =>
+                    setVisibleCount((c) => Math.min(c + PAGE_SIZE, projects.length))
+                  )
+                }
               >
                 View more projects
                 <span className="pf-more-plus" aria-hidden="true" />
@@ -362,7 +379,7 @@ export default function PortfolioExperience({ projects }: Props) {
                 aria-label={`View ${r.caption}`}
               >
                 <span className="pf-rail-frame">
-                  <img src={r.src} alt="" loading="lazy" />
+                  <Image src={r.src} alt="" fill sizes="(max-width: 760px) 70vw, 26vw" />
                 </span>
                 <span className="pf-rail-caption">{r.caption}</span>
               </button>
@@ -399,12 +416,16 @@ export default function PortfolioExperience({ projects }: Props) {
             <button type="button" className="pf-lb-nav pf-lb-prev" onClick={() => step(-1)} aria-label="Previous photo">
               ←
             </button>
-            <img
-              key={activeProject.images[lightbox.image]}
-              className="pf-lb-img"
-              src={activeProject.images[lightbox.image]}
-              alt={`${activeProject.title} — photo ${lightbox.image + 1}`}
-            />
+            <div className="pf-lb-figure" key={activeProject.images[lightbox.image]}>
+              <Image
+                className="pf-lb-img"
+                src={activeProject.images[lightbox.image]}
+                alt={`${activeProject.title} — photo ${lightbox.image + 1}`}
+                fill
+                sizes="100vw"
+                loading="eager"
+              />
+            </div>
             <button type="button" className="pf-lb-nav pf-lb-next" onClick={() => step(1)} aria-label="Next photo">
               →
             </button>
@@ -419,7 +440,7 @@ export default function PortfolioExperience({ projects }: Props) {
                 onClick={() => setLightbox({ project: lightbox.project, image: i })}
                 aria-label={`Photo ${i + 1}`}
               >
-                <img src={src} alt="" loading="lazy" />
+                <Image src={src} alt="" width={72} height={52} sizes="72px" />
               </button>
             ))}
           </div>
