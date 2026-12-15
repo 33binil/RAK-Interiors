@@ -103,7 +103,7 @@ export default function AboutExperience() {
 
         // Hero card shrinks into a rounded, inset frame as you scroll away
         gsap.to(".ab-hero-card", {
-          clipPath: desktop ? "inset(0px 24px 0px 24px round 22px)" : "inset(0px 12px 0px 12px round 16px)",
+          clipPath: desktop ? "inset(0% 7% 0% 7% round 32px)" : "inset(0% 6% 0% 6% round 22px)",
           ease: "none",
           scrollTrigger: {
             trigger: ".ab-hero",
@@ -122,15 +122,21 @@ export default function AboutExperience() {
             scrub: true,
           },
         });
+        // Pull the hero copy inward with the shrinking card so it never gets clipped
+        const heroInset = () =>
+          24 + window.innerWidth * (desktop ? 0.07 : 0.06);
         gsap.to(".ab-hero-content", {
           y: -60,
           opacity: 0.35,
+          paddingLeft: heroInset,
+          paddingRight: heroInset,
           ease: "none",
           scrollTrigger: {
             trigger: ".ab-hero",
             start: "top top",
             end: "bottom top",
             scrub: true,
+            invalidateOnRefresh: true,
           },
         });
 
