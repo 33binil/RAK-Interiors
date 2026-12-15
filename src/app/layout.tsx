@@ -38,7 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${jost.variable}`}>
+    <html
+      lang="en"
+      className={`${marcellus.variable} ${jost.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
