@@ -385,12 +385,6 @@ export default function AboutExperience() {
     <div ref={rootRef} className="ab-root">
       {/* ================= HERO ================= */}
       <section className="ab-hero" aria-labelledby="ab-hero-title">
-        <nav className="ab-breadcrumb container" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span>About</span>
-        </nav>
-
         <div className="ab-hero-card">
           <img
             className="ab-hero-img"
