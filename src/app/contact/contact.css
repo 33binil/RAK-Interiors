@@ -7,7 +7,9 @@
   position: relative;
   background: var(--ab-dark);
   color: #f4efe6;
-  padding-top: 110px;
+  padding-top: 72px;
+  /* a #quote link lands with the panel right under the fixed header */
+  scroll-margin-top: 77px;
 }
 
 .ct-enquiry-head {
@@ -42,8 +44,9 @@
   stroke-dasharray: 3 6;
 }
 
+/* spacer the height of the fixed header */
 .ct-crumbbar {
-  padding-top: 112px;
+  padding-top: 77px;
 }
 
 .ct-kicker {
@@ -519,11 +522,11 @@
 
 @media (max-width: 760px) {
   .ct-crumbbar {
-    padding-top: 96px;
+    padding-top: 77px;
   }
 
   .ct-enquiry {
-    padding-top: 80px;
+    padding-top: 52px;
   }
 
   .ct-wizard .nits-brief-section {

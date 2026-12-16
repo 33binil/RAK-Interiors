@@ -79,7 +79,8 @@
 /* The hero fills the screen: the image card takes all the height left
    under the header (and breadcrumb, where there is one) */
 .ab-hero {
-  padding-top: 104px;
+  /* sits right under the fixed 77px header */
+  padding-top: 77px;
   background: var(--ab-linen);
   display: flex;
   flex-direction: column;
@@ -95,6 +96,11 @@
   letter-spacing: 0.06em;
   color: var(--ab-muted);
   padding-bottom: 18px;
+}
+
+/* breadcrumb above a hero image needs a little air under the header */
+.ab-hero > .container > .ab-breadcrumb {
+  padding-top: 16px;
 }
 
 .ab-breadcrumb a {
@@ -547,7 +553,7 @@
 
 @media (max-width: 760px) {
   .ab-hero {
-    padding-top: 88px;
+    padding-top: 77px;
   }
 
   .ab-hero-content {

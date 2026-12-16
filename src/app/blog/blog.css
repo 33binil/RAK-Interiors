@@ -4,7 +4,7 @@
 
 /* ---------- Hero ---------- */
 .bl-hero {
-  padding: 112px 0 70px;
+  padding: 93px 0 70px;
   background: var(--ab-linen);
 }
 
@@ -241,7 +241,7 @@
 
 @media (max-width: 760px) {
   .bl-hero {
-    padding: 96px 0 50px;
+    padding: 93px 0 50px;
   }
 
   .bl-hero .ab-breadcrumb {
