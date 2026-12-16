@@ -237,16 +237,19 @@ h1, h2, h3, .font-serif {
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 24px 0;
-  transition: var(--transition-smooth);
-  background: linear-gradient(to bottom, rgba(250, 248, 245, 0.95), rgba(250, 248, 245, 0));
+  /* Solid from the start, so content never shows through and the
+     height does not jump when the page starts scrolling */
+  padding: 16px 0;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    box-shadow 0.4s ease;
+  background: #faf8f5;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-header.scrolled {
-  background: rgba(250, 248, 245, 0.96);
-  backdrop-filter: blur(12px);
-  padding: 16px 0;
-  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 10px 30px -24px rgba(43, 38, 33, 0.45);
 }
 
 .site-header.hidden-at-top {
