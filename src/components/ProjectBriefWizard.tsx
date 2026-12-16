@@ -1,6 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* A small floor plan in gold line that draws itself as the section comes in */
+function PlanSketch() {
+  return (
+    <svg
+      className="nits-plan-sketch"
+      viewBox="0 0 420 300"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g className="nits-plan-shell">
+        {/* walls with the entrance gap */}
+        <path d="M40 40H250M290 40H380V260H40V40" />
+        <path d="M48 48H250M290 48H372V252H48V48" className="is-faint" />
+        {/* partition with a doorway */}
+        <path d="M220 48V120M220 160V252" />
+        <path d="M220 150H372" />
+        {/* window on the left wall */}
+        <path d="M36 110v70M44 110v70" className="is-faint" />
+      </g>
+      <g className="nits-plan-items">
+        {/* doors */}
+        <path d="M250 40v40" />
+        <path d="M250 80a40 40 0 0 0 40-40" className="is-faint" />
+        <path d="M220 120h32" />
+        <path d="M252 120a32 32 0 0 1-32 32" className="is-faint" />
+        {/* living: sofa and coffee table */}
+        <path d="M74 196h112v36H74zM74 206h112" />
+        <path d="M104 132h52v32h-52z" className="is-faint" />
+        {/* bedroom: bed and pillows */}
+        <path d="M282 64h72v72h-72zM282 84h72" />
+        <path d="M290 70h24v9h-24zM322 70h24v9h-24z" className="is-faint" />
+        {/* dining: round table and chairs */}
+        <path d="M274 202a22 22 0 1 0 44 0a22 22 0 1 0-44 0" />
+        <path
+          d="M290 170h12M290 234h12M246 196v12M346 196v12"
+          className="is-faint"
+        />
+      </g>
+      {/* dimension line */}
+      <path className="nits-plan-dim" d="M40 282H380M40 276v12M380 276v12" />
+    </svg>
+  );
+}
 
 const BRIEF_STEPS = [
   "SPACE",
@@ -27,6 +76,51 @@ export default function ProjectBriefWizard({
   const [notes, setNotes] = useState("");
   const [contact, setContact] = useState({ name: "", email: "", phone: "" });
   const [submitted, setSubmitted] = useState(false);
+  const headRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const head = headRef.current;
+    if (!head) return;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const paths = gsap.utils.toArray<SVGPathElement>(
+          ".nits-plan-sketch path",
+        );
+        paths.forEach((p) => {
+          const len = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        });
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: head,
+              start: "top 85%",
+              end: "bottom 35%",
+              scrub: 1,
+            },
+          })
+          .to(".nits-plan-shell path", {
+            strokeDashoffset: 0,
+            ease: "none",
+            stagger: 0.15,
+            duration: 1,
+          })
+          .to(".nits-plan-items path", {
+            strokeDashoffset: 0,
+            ease: "none",
+            stagger: 0.1,
+            duration: 1,
+          })
+          .to(".nits-plan-dim", {
+            strokeDashoffset: 0,
+            ease: "none",
+            duration: 0.6,
+          });
+      });
+    }, head);
+    return () => ctx.revert();
+  }, []);
 
   const propertyOptions =
     spaceKind === "home"
@@ -69,23 +163,26 @@ export default function ProjectBriefWizard({
       <div className="container nits-doors-container">
         {/* Top Heading */}
         {!headless && (
-          <div className="nits-brief-head">
-            <span className="nits-luxury-eyebrow">
-              <span
-                className="nits-eyebrow-dash nits-eyebrow-dash-gold"
-                aria-hidden="true"
-              ></span>
-              START A PROJECT
-            </span>
-            <h2 className="nits-brief-headline">
-              Tell us More about <br />
-              <span className="nits-philosophy-gold">Your Space.</span>
-            </h2>
-            <p className="nits-brief-sub">
-              A few details let us come back with something considered rather
-              than generic. We reply to every enquiry from the design team, not
-              a call centre.
-            </p>
+          <div className="nits-brief-head" ref={headRef}>
+            <div className="nits-brief-head-text">
+              <span className="nits-luxury-eyebrow">
+                <span
+                  className="nits-eyebrow-dash nits-eyebrow-dash-gold"
+                  aria-hidden="true"
+                ></span>
+                START A PROJECT
+              </span>
+              <h2 className="nits-brief-headline">
+                Tell us More about <br />
+                <span className="nits-philosophy-gold">Your Space.</span>
+              </h2>
+              <p className="nits-brief-sub">
+                A few details let us come back with something considered rather
+                than generic. We reply to every enquiry from the design team,
+                not a call centre.
+              </p>
+            </div>
+            <PlanSketch />
           </div>
         )}
 
