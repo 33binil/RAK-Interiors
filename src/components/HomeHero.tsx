@@ -7,13 +7,17 @@ import { getLenis } from "@/lib/lenis";
   Home hero. The film waits on its first frame under an introduction.
   The first attempt to scroll holds the page and plays the film once,
   with captions timed to its scenes. When it ends it stays paused on the
-  last frame and the page scrolls again.
+  last frame and the page scrolls again. Scrolling up again at the very
+  top plays it backwards to the first frame and brings the introduction
+  back.
 */
 
 /*
   hero-smooth.mp4 is hero.mp4 slowed to 5.5 s with motion-interpolated
   frames at 60 fps and 1080p, so it plays smoothly at normal speed.
   Slowing the 30 fps original in the browser showed only ~16 fps.
+  Browsers cannot play video backwards smoothly, so hero-smooth-reverse.mp4
+  holds the same frames in reverse order and is shown while rewinding.
 */
 const FAILSAFE_MS = 9000; // never hold the page longer than this
 
@@ -24,10 +28,11 @@ const CAPTIONS = [
   { from: 0.72, to: 0.97, text: ["And every room", "you live in."] },
 ];
 
-type Phase = "intro" | "playing" | "done";
+type Phase = "intro" | "playing" | "done" | "rewinding";
 
 export default function HomeHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reverseRef = useRef<HTMLVideoElement>(null);
   const phaseRef = useRef<Phase>("intro");
   const [phase, setPhase] = useState<Phase>("intro");
   const [caption, setCaption] = useState(-1);
@@ -37,6 +42,20 @@ export default function HomeHero() {
     setPhase(next);
   };
 
+  const hold = () => {
+    const lenis = getLenis();
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    lenis?.stop();
+    document.documentElement.classList.add("hero-hold");
+    window.scrollTo(0, 0);
+  };
+
+  const release = () => {
+    getLenis()?.start();
+    document.documentElement.classList.remove("hero-hold");
+  };
+
+  // Forward film over: rest on the last frame
   const finish = useCallback(() => {
     if (phaseRef.current === "done") return;
     const video = videoRef.current;
@@ -46,58 +65,91 @@ export default function HomeHero() {
     }
     setCaption(-1);
     go("done");
-    getLenis()?.start();
-    document.documentElement.classList.remove("hero-hold");
+    release();
+    // get the reversed copy ready for a scroll back up
+    const reverse = reverseRef.current;
+    if (reverse && reverse.preload !== "auto") {
+      reverse.preload = "auto";
+      reverse.load();
+    }
   }, []);
+
+  // Rewind over: back on the first frame with the introduction
+  const finishRewind = useCallback(() => {
+    if (phaseRef.current !== "rewinding") return;
+    const reverse = reverseRef.current;
+    reverse?.pause();
+    const video = videoRef.current;
+    if (video) video.currentTime = 0;
+    setCaption(-1);
+    go("intro");
+    release();
+  }, []);
+
+  const rewind = useCallback(() => {
+    if (phaseRef.current !== "done") return;
+    const reverse = reverseRef.current;
+    if (!reverse || reverse.readyState < 2) {
+      // not loaded yet: go straight back to the start
+      const video = videoRef.current;
+      if (video) video.currentTime = 0;
+      go("intro");
+      return;
+    }
+    go("rewinding");
+    hold();
+    reverse.currentTime = 0;
+    reverse.play().catch(() => finishRewind());
+  }, [finishRewind]);
 
   const start = useCallback(() => {
     if (phaseRef.current !== "intro") return;
     const video = videoRef.current;
     if (!video) return;
     go("playing");
-
-    const lenis = getLenis();
-    lenis?.scrollTo(0, { immediate: true, force: true });
-    lenis?.stop();
-    document.documentElement.classList.add("hero-hold");
-    window.scrollTo(0, 0);
+    hold();
 
     video.currentTime = 0;
     video.play().catch(() => finish());
   }, [finish]);
 
-  // Captions follow the film; the end of the film releases the page
+  // Captions follow the film either way; its end releases the page
   useEffect(() => {
-    if (phase !== "playing") return;
-    const video = videoRef.current;
+    if (phase !== "playing" && phase !== "rewinding") return;
+    const backwards = phase === "rewinding";
+    const video = backwards ? reverseRef.current : videoRef.current;
     if (!video) return;
+    const end = backwards ? finishRewind : finish;
 
     let raf = 0;
     const tick = () => {
       const d = video.duration;
       if (Number.isFinite(d) && d > 0) {
-        const p = video.currentTime / d;
+        const t = video.currentTime / d;
+        const p = backwards ? 1 - t : t; // position in the forward film
         setCaption(CAPTIONS.findIndex((c) => p >= c.from && p < c.to));
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
 
-    video.addEventListener("ended", finish);
-    const failsafe = window.setTimeout(finish, FAILSAFE_MS);
+    video.addEventListener("ended", end);
+    const failsafe = window.setTimeout(end, FAILSAFE_MS);
     return () => {
       cancelAnimationFrame(raf);
-      video.removeEventListener("ended", finish);
+      video.removeEventListener("ended", end);
       window.clearTimeout(failsafe);
     };
-  }, [phase, finish]);
+  }, [phase, finish, finishRewind]);
 
-  // The first try to scroll down, by wheel, touch or keys, starts the film
+  // At the top, scrolling down plays the film and scrolling up rewinds it
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const atTop = () => window.scrollY < 10;
-    const holding = () => phaseRef.current === "playing";
+    const holding = () =>
+      phaseRef.current === "playing" || phaseRef.current === "rewinding";
+    const canRewind = () => phaseRef.current === "done" && atTop();
 
     const onWheel = (e: WheelEvent) => {
       if (holding()) {
@@ -107,6 +159,9 @@ export default function HomeHero() {
       if (phaseRef.current === "intro" && atTop() && e.deltaY > 0) {
         e.preventDefault();
         start();
+      } else if (canRewind() && e.deltaY < 0) {
+        e.preventDefault();
+        rewind();
       }
     };
 
@@ -123,21 +178,35 @@ export default function HomeHero() {
       if (phaseRef.current === "intro" && atTop() && dy > 8) {
         e.preventDefault();
         start();
+      } else if (canRewind() && dy < -8) {
+        e.preventDefault();
+        rewind();
       }
     };
 
-    const KEYS = ["ArrowDown", "PageDown", " ", "Spacebar", "End"];
+    const DOWN = ["ArrowDown", "PageDown", " ", "Spacebar", "End"];
+    const UP = ["ArrowUp", "PageUp", "Home"];
     const onKey = (e: KeyboardEvent) => {
-      if (!KEYS.includes(e.key)) return;
+      const down = DOWN.includes(e.key) && !e.shiftKey;
+      const up = UP.includes(e.key) || (e.key === " " && e.shiftKey);
+      if (!down && !up) return;
       const t = e.target as HTMLElement | null;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))) return;
+      if (
+        t &&
+        (t.isContentEditable ||
+          /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))
+      )
+        return;
       if (holding()) {
         e.preventDefault();
         return;
       }
-      if (phaseRef.current === "intro" && atTop()) {
+      if (down && phaseRef.current === "intro" && atTop()) {
         e.preventDefault();
         start();
+      } else if (up && canRewind()) {
+        e.preventDefault();
+        rewind();
       }
     };
 
@@ -160,7 +229,7 @@ export default function HomeHero() {
       document.documentElement.classList.remove("hero-hold");
       getLenis()?.start();
     };
-  }, [start, finish]);
+  }, [start, finish, rewind]);
 
   return (
     <section
@@ -176,6 +245,15 @@ export default function HomeHero() {
         muted
         playsInline
         preload="auto"
+        aria-hidden="true"
+      />
+      <video
+        ref={reverseRef}
+        className="nits-hero-video hh-video-reverse"
+        src="/videos/hero-smooth-reverse.mp4"
+        muted
+        playsInline
+        preload="none"
         aria-hidden="true"
       />
       <div className="hh-scrim" aria-hidden="true" />
@@ -198,7 +276,12 @@ export default function HomeHero() {
         </p>
       </div>
 
-      <button type="button" className="hh-cue" onClick={start} aria-label="Play the film and step inside">
+      <button
+        type="button"
+        className="hh-cue"
+        onClick={start}
+        aria-label="Play the film and step inside"
+      >
         <span>Scroll to step inside</span>
         <span className="hh-cue-line" aria-hidden="true" />
       </button>
@@ -206,7 +289,10 @@ export default function HomeHero() {
       {/* While the film plays */}
       <div className="hh-captions container" aria-live="polite">
         {CAPTIONS.map((c, i) => (
-          <p key={i} className={`hh-caption ${caption === i ? "is-active" : ""}`}>
+          <p
+            key={i}
+            className={`hh-caption ${caption === i ? "is-active" : ""}`}
+          >
             {c.text.map((line) => (
               <span key={line} className="hh-caption-line">
                 <span>{line}</span>
@@ -216,13 +302,21 @@ export default function HomeHero() {
         ))}
       </div>
 
-      <button type="button" className="hh-skip" onClick={finish}>
+      <button
+        type="button"
+        className="hh-skip"
+        onClick={() =>
+          phaseRef.current === "rewinding" ? finishRewind() : finish()
+        }
+      >
         Skip
       </button>
 
       {/* After the film */}
       <div className="hh-outro container">
-        <p className="hh-outro-line">Designed, made and installed by one team.</p>
+        <p className="hh-outro-line">
+          Designed, made and installed by one team.
+        </p>
         <span className="hh-outro-cue">Scroll to explore</span>
       </div>
 
