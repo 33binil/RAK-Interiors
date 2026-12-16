@@ -311,6 +311,110 @@
   margin-top: 0;
 }
 
+/* ---------- Category pages (residential / commercial) ---------- */
+.ic-types-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.ic-index {
+  margin-top: 0;
+  max-width: 520px;
+  justify-content: flex-end;
+}
+
+.ic-type {
+  scroll-margin-top: 110px;
+}
+
+.ic-type .in-division-title {
+  margin-top: 26px;
+}
+
+.ic-wide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+}
+
+.ic-wide-links .in-division-link {
+  margin-top: 0;
+}
+
+/* Gold line sketches stand in for photography */
+.ic-sketch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgba(200, 168, 110, 0.1) 0%, rgba(200, 168, 110, 0) 70%),
+    var(--ab-dark);
+}
+
+.ic-sketch-svg {
+  width: 74%;
+  height: auto;
+  overflow: visible;
+}
+
+.ic-sketch-svg path {
+  stroke: var(--ab-gold-soft);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ic-sketch-svg path.is-faint {
+  stroke: rgba(200, 168, 110, 0.42);
+}
+
+.ic-hero-sketch {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  bottom: 6%;
+  width: min(52%, 720px);
+  display: flex;
+  align-items: flex-end;
+  opacity: 0.85;
+}
+
+.ic-hero-sketch .ic-sketch-svg {
+  width: 100%;
+}
+
+.in-wide.is-text-only {
+  padding-top: 40px;
+}
+
+.in-wide.is-text-only .in-wide-caption {
+  margin-top: 0;
+  padding-top: 60px;
+  border-top: 1px solid rgba(43, 38, 33, 0.14);
+}
+
+@media (max-width: 900px) {
+  .ic-hero-sketch {
+    top: 6%;
+    left: 6%;
+    right: 6%;
+    bottom: auto;
+    width: auto;
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 760px) {
+  .ic-index {
+    justify-content: flex-start;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .in-division,
