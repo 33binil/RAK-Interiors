@@ -1596,6 +1596,16 @@ html.hero-hold body {
   opacity: 0;
 }
 
+/* the reversed copy covers the forward film only while rewinding */
+.hh-video-reverse {
+  visibility: hidden;
+}
+
+.hh-hero[data-phase="rewinding"] .hh-video-reverse {
+  visibility: visible;
+}
+
+.hh-hero[data-phase="rewinding"] .hh-scrim,
 .hh-hero[data-phase="playing"] .hh-scrim {
   opacity: 0.55;
 }
@@ -1788,6 +1798,7 @@ html.hero-hold body {
   transition: opacity 0.5s ease, background 0.3s ease;
 }
 
+.hh-hero[data-phase="rewinding"] .hh-skip,
 .hh-hero[data-phase="playing"] .hh-skip {
   opacity: 1;
   pointer-events: auto;
