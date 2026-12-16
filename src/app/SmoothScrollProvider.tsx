@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,7 +13,16 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
+
   useEffect(() => {
+    // Always open a page at the top, also after a refresh
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (!window.location.hash) window.scrollTo(0, 0);
+    const resetOnUnload = () => window.scrollTo(0, 0);
+    window.addEventListener("beforeunload", resetOnUnload);
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -23,6 +33,8 @@ export default function SmoothScrollProvider({
       touchMultiplier: 2,
       infinite: false,
     });
+
+    lenisRef.current = lenis;
 
     // Keep GSAP ScrollTrigger synchronized with Lenis smooth scroll
     lenis.on("scroll", ScrollTrigger.update);
@@ -57,9 +69,18 @@ export default function SmoothScrollProvider({
     return () => {
       gsap.ticker.remove(tick);
       document.removeEventListener("click", handleAnchorClick);
+      window.removeEventListener("beforeunload", resetOnUnload);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Moving to another page starts it from the top too
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo(0, 0);
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
 
   return <>{children}</>;
 }
