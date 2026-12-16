@@ -12,6 +12,7 @@ import CurationsHorizontalTrack from "@/components/CurationsHorizontalTrack";
 import PracticeNumbersBand from "@/components/PracticeNumbersBand";
 import ProjectBriefWizard from "@/components/ProjectBriefWizard";
 import HomeGsapAnimator from "@/components/HomeGsapAnimator";
+import HomeHero from "@/components/HomeHero";
 import { BLOG_POSTS } from "@/data/sitemap";
 
 const FOUR_WAYS = [
@@ -146,22 +147,7 @@ export default function Home() {
 
       <main>
         {/* 1. Hero Section (True-Quality Hosted Video) */}
-        <section className="nits-hero-section" id="hero">
-          <video
-            className="nits-hero-video"
-            src="/videos/hero.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
-          <img
-            src="/images/rak-logo.png"
-            alt="RAK Interiors ISO 9001:2015 Certified"
-            className="nits-hero-logo"
-          />
-        </section>
+        <HomeHero />
 
         {/* 3. Engineered Craftsmanship Quality (Exact Snapshot Layout) */}
         <section className="section nits-craft-section" id="craftsmanship">

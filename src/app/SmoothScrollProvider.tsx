@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +36,7 @@ export default function SmoothScrollProvider({
     });
 
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     // Keep GSAP ScrollTrigger synchronized with Lenis smooth scroll
     lenis.on("scroll", ScrollTrigger.update);
@@ -72,6 +74,7 @@ export default function SmoothScrollProvider({
       window.removeEventListener("beforeunload", resetOnUnload);
       lenis.destroy();
       lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 
