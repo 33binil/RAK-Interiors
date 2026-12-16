@@ -176,11 +176,6 @@ export default function BlogExperience() {
       {/* ================= HERO ================= */}
       <section className="bl-hero" aria-labelledby="bl-hero-title">
         <div className="container">
-          <nav className="ab-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Blog</span>
-          </nav>
 
           <span className="ab-eyebrow">
             <span className="ab-dash" aria-hidden="true" />
