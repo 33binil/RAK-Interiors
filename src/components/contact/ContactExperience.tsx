@@ -257,22 +257,34 @@ export default function ContactExperience() {
         });
 
         // Next-step cards: rise in, then the number draws a gold rule
-        gsap.from(".ct-step", {
-          y: 70,
-          opacity: 0,
-          duration: 1.1,
-          ease: "power3.out",
-          stagger: 0.14,
-          scrollTrigger: { trigger: ".ct-steps", start: "top 82%", once: true },
-        });
-        gsap.from(".ct-step-rule", {
-          scaleX: 0,
-          duration: 1.4,
-          ease: "power3.inOut",
-          stagger: 0.14,
-          delay: 0.3,
-          scrollTrigger: { trigger: ".ct-steps", start: "top 82%", once: true },
-        });
+        // Explicit end values: the cards' CSS hover transition can leave a
+        // half-reset transform behind, which a plain from() would keep.
+        // The transition is switched off while GSAP drives the cards.
+        gsap.fromTo(
+          ".ct-step",
+          { y: 70, opacity: 0, transition: "none" },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.14,
+            clearProps: "transform,opacity,transition",
+            scrollTrigger: { trigger: ".ct-steps", start: "top 82%", once: true },
+          },
+        );
+        gsap.fromTo(
+          ".ct-step-rule",
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.4,
+            ease: "power3.inOut",
+            stagger: 0.14,
+            delay: 0.3,
+            scrollTrigger: { trigger: ".ct-steps", start: "top 82%", once: true },
+          },
+        );
 
         // Quote rows: the gold rule grows as each row scrolls through
         gsap.utils.toArray<HTMLElement>(".ct-qrow").forEach((row) => {
