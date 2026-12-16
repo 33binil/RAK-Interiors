@@ -147,18 +147,18 @@ export default function AboutExperience() {
           duration: 1.2,
           stagger: 0.06,
           ease: "power4.out",
-          scrollTrigger: { trigger: ".ab-who-head", start: "top 80%", once: true },
+          scrollTrigger: { trigger: ".ab-who-head", start: "top 80%" },
         });
         gsap.from(".ab-who .ab-eyebrow", {
           opacity: 0,
           x: -20,
           duration: 1,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".ab-who-head", start: "top 85%", once: true },
+          scrollTrigger: { trigger: ".ab-who-head", start: "top 85%" },
         });
         gsap.utils.toArray<HTMLElement>(".ab-row").forEach((row) => {
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: row, start: "top 85%", once: true },
+            scrollTrigger: { trigger: row, start: "top 85%" },
           });
           tl.fromTo(
             row.querySelector(".ab-row-rule"),
@@ -194,7 +194,7 @@ export default function AboutExperience() {
           duration: 1.1,
           stagger: 0.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".ab-statement", start: "top 75%", once: true },
+          scrollTrigger: { trigger: ".ab-statement", start: "top 75%" },
         });
 
         /* ---------- 4. GALLERY ---------- */
@@ -220,7 +220,7 @@ export default function AboutExperience() {
             duration: 1.2,
             delay: i * 0.12,
             ease: "power3.out",
-            scrollTrigger: { trigger: ".ab-mosaic", start: "top 85%", once: true },
+            scrollTrigger: { trigger: ".ab-mosaic", start: "top 85%" },
           });
           if (desktop) {
             gsap.to(item.querySelector(".ab-mosaic-frame"), {
@@ -312,7 +312,7 @@ export default function AboutExperience() {
           duration: 1.2,
           stagger: 0.07,
           ease: "power4.out",
-          scrollTrigger: { trigger: ".ab-inv-head", start: "top 80%", once: true },
+          scrollTrigger: { trigger: ".ab-inv-head", start: "top 80%" },
         });
         gsap.from(".ab-invisible .ab-eyebrow, .ab-inv-lead", {
           y: 24,
@@ -320,7 +320,7 @@ export default function AboutExperience() {
           duration: 1,
           stagger: 0.12,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".ab-inv-head", start: "top 80%", once: true },
+          scrollTrigger: { trigger: ".ab-inv-head", start: "top 80%" },
         });
         gsap.to(".ab-inv-item", {
           opacity: 1,
@@ -338,7 +338,7 @@ export default function AboutExperience() {
           opacity: 0,
           duration: 1,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".ab-inv-closing", start: "top 88%", once: true },
+          scrollTrigger: { trigger: ".ab-inv-closing", start: "top 88%" },
         });
 
         /* ---------- 6. STATS (count up) ---------- */
@@ -348,7 +348,7 @@ export default function AboutExperience() {
           duration: 1,
           stagger: 0.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: ".ab-stats", start: "top 80%", once: true },
+          scrollTrigger: { trigger: ".ab-stats", start: "top 80%" },
         });
         root.querySelectorAll<HTMLElement>(".ab-stat-num").forEach((el) => {
           const target = Number(el.dataset.count ?? 0);
@@ -359,7 +359,7 @@ export default function AboutExperience() {
             v: target,
             duration: 2,
             ease: "power3.out",
-            scrollTrigger: { trigger: ".ab-stats", start: "top 80%", once: true },
+            scrollTrigger: { trigger: ".ab-stats", start: "top 80%" },
             onUpdate: () => {
               el.textContent = `${Math.round(counter.v)}${suffix}`;
             },
