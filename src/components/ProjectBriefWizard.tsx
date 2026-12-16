@@ -12,7 +12,12 @@ const BRIEF_STEPS = [
   "YOU",
 ] as const;
 
-export default function ProjectBriefWizard() {
+export default function ProjectBriefWizard({
+  headless = false,
+}: {
+  /** Skip the built-in heading when the page supplies its own */
+  headless?: boolean;
+}) {
   const [step, setStep] = useState(0);
   const [spaceKind, setSpaceKind] = useState<"home" | "commercial">("home");
   const [propertyType, setPropertyType] = useState("Villa Interiors");
@@ -63,24 +68,26 @@ export default function ProjectBriefWizard() {
     <section className="nits-brief-section" id="consultation">
       <div className="container nits-doors-container">
         {/* Top Heading */}
-        <div className="nits-brief-head">
-          <span className="nits-luxury-eyebrow">
-            <span
-              className="nits-eyebrow-dash nits-eyebrow-dash-gold"
-              aria-hidden="true"
-            ></span>
-            START A PROJECT
-          </span>
-          <h2 className="nits-brief-headline">
-            Tell us More about <br />
-            <span className="nits-philosophy-gold">Your Space.</span>
-          </h2>
-          <p className="nits-brief-sub">
-            A few details let us come back with something considered rather than
-            generic. We reply to every enquiry from the design team, not a call
-            centre.
-          </p>
-        </div>
+        {!headless && (
+          <div className="nits-brief-head">
+            <span className="nits-luxury-eyebrow">
+              <span
+                className="nits-eyebrow-dash nits-eyebrow-dash-gold"
+                aria-hidden="true"
+              ></span>
+              START A PROJECT
+            </span>
+            <h2 className="nits-brief-headline">
+              Tell us More about <br />
+              <span className="nits-philosophy-gold">Your Space.</span>
+            </h2>
+            <p className="nits-brief-sub">
+              A few details let us come back with something considered rather
+              than generic. We reply to every enquiry from the design team, not
+              a call centre.
+            </p>
+          </div>
+        )}
 
         {/* Interactive 7-Step Wizard */}
         <div className="nits-wizard-layout">
@@ -169,9 +176,7 @@ export default function ProjectBriefWizard() {
                         }}
                       >
                         <strong>A commercial space</strong>
-                        <span>
-                          Office, retail, restaurant, hotel or salon
-                        </span>
+                        <span>Office, retail, restaurant, hotel or salon</span>
                       </button>
                     </div>
                   </div>
@@ -355,10 +360,7 @@ export default function ProjectBriefWizard() {
                       CONTINUE →
                     </button>
                   ) : (
-                    <button
-                      type="submit"
-                      className="nits-wizard-continue-btn"
-                    >
+                    <button type="submit" className="nits-wizard-continue-btn">
                       GET A QUOTE →
                     </button>
                   )}
@@ -382,7 +384,9 @@ export default function ProjectBriefWizard() {
             </div>
             <div className="nits-direct-col">
               <span className="nits-direct-label">EMAIL</span>
-              <span className="nits-direct-val">inquiries@rakinteriors.com</span>
+              <span className="nits-direct-val">
+                inquiries@rakinteriors.com
+              </span>
             </div>
             <div className="nits-direct-col">
               <span className="nits-direct-label">STUDIO</span>
