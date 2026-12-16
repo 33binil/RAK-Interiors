@@ -76,9 +76,15 @@
 }
 
 /* ---------- 1. HERO ---------- */
+/* The hero fills the screen: the image card takes all the height left
+   under the header (and breadcrumb, where there is one) */
 .ab-hero {
   padding-top: 104px;
   background: var(--ab-linen);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .ab-breadcrumb {
@@ -108,8 +114,7 @@
 .ab-hero-card {
   position: relative;
   overflow: hidden;
-  min-height: calc(100vh - 140px);
-  min-height: calc(100svh - 140px);
+  flex: 1 0 auto;
   display: flex;
   align-items: flex-end;
   background: var(--ab-dark);
