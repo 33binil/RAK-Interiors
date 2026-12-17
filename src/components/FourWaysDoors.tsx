@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 import Link from "next/link";
 
 export interface FourWayItem {
@@ -93,8 +94,9 @@ export default function FourWaysDoors({ items }: FourWaysDoorsProps) {
                 <Link key={card.title} href={card.href} className="nits-door-item">
                   <div className="nits-door-stage">
                     <div className="nits-door-reveal">
-                      <img
+                      <Img
                         src={card.image}
+                        sizes="(max-width: 768px) 100vw, 25vw"
                         alt={card.title}
                         className="nits-cover-img"
                         loading="lazy"

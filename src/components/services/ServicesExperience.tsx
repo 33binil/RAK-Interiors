@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -517,7 +518,7 @@ export default function ServicesExperience() {
       <section className="ab-hero" aria-labelledby="sv-hero-title">
 
         <div className="ab-hero-card">
-          <img className="ab-hero-img" src={HERO_IMAGE} alt="Marble double-height lobby designed and built by RAK Interiors" />
+          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Marble double-height lobby designed and built by RAK Interiors" />
           <div className="ab-hero-scrim" aria-hidden="true" />
 
           <div className="container ab-hero-content">
@@ -594,9 +595,10 @@ export default function ServicesExperience() {
         >
           <div className="sv-preview-inner">
             {SERVICES_LIST.map((service) => (
-              <img
+              <Img
                 key={service.slug}
                 src={SERVICE_IMAGES[service.slug]}
+                sizes="(max-width: 899px) 100vw, 45vw"
                 alt=""
                 loading="lazy"
                 className={activeService === service.slug ? "is-current" : ""}
@@ -624,7 +626,7 @@ export default function ServicesExperience() {
             {AUDIENCES.map((a) => (
               <Link key={a.title} href={a.href} className="sv-for-card">
                 <div className="sv-for-media">
-                  <img src={a.image} alt={a.title} loading="lazy" style={{ objectPosition: a.position }} />
+                  <Img src={a.image} alt={a.title} sizes="(max-width: 760px) 100vw, 33vw" style={{ objectPosition: a.position }} />
                 </div>
                 <span className="sv-for-tags">{a.tags}</span>
                 <span className="sv-for-title">{a.title}</span>
@@ -674,7 +676,7 @@ export default function ServicesExperience() {
 
         <div className="ab-wide sv-wide">
           <div className="ab-wide-frame">
-            <img className="ab-wide-img" src={WIDE_IMAGE} alt="Open-plan dining and kitchen by RAK Interiors" loading="lazy" />
+            <Img className="ab-wide-img" src={WIDE_IMAGE} alt="Open-plan dining and kitchen by RAK Interiors" loading="lazy" />
           </div>
         </div>
       </section>

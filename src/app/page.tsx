@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Img from "@/components/Img";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -154,15 +155,17 @@ export default function Home() {
           <div className="container nits-craft-grid">
             <div className="nits-craft-media">
               <div className="nits-figure-main">
-                <img
+                <Img
                   src="/images/portfolio/lakshmanan/img 13.webp"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   alt="RAK Interiors bespoke living room with custom sofa and statement lighting"
                   className="nits-cover-img"
                 />
               </div>
               <div className="nits-figure-inset">
-                <img
+                <Img
                   src="/images/portfolio/lakshmanan/img 35.webp"
+                  sizes="(max-width: 1024px) 60vw, 25vw"
                   alt="RAK Interiors modular kitchen and illuminated crockery display"
                   className="nits-cover-img"
                 />
@@ -438,8 +441,9 @@ export default function Home() {
               {BLOG_POSTS.map((post, idx) => (
                 <article key={post.slug} className="nits-guide-card">
                   <div className="nits-guide-thumb">
-                    <img
+                    <Img
                       src={GALLERY_STRIP_IMAGES[idx]}
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       alt={post.title}
                       className="nits-cover-img"
                       loading="lazy"
