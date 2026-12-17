@@ -423,7 +423,15 @@ export default function ServicesExperience() {
         const track = root.querySelector<HTMLElement>(".sv-stage-track");
         const viewport = root.querySelector<HTMLElement>(".sv-stage-viewport");
         if (desktop && track && viewport) {
-          const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+          // Travel until the last card's right edge lines up with the container's right edge
+          const distance = () => {
+            const last = track.lastElementChild as HTMLElement | null;
+            if (!last) return 0;
+            const inset = parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
+            const end =
+              inset + last.getBoundingClientRect().right - track.getBoundingClientRect().left;
+            return Math.max(0, end - (viewport.clientWidth - inset));
+          };
           const stageTl = gsap.timeline({
             scrollTrigger: {
               trigger: ".sv-stages-pin",
