@@ -3183,6 +3183,14 @@ html.hero-hold body {
   }
 }
 
+@media (max-width: 640px) {
+  .nits-workflow-strip {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .nits-dark-band .nits-gallery-grid,
   .nits-dark-band .nits-numbers-grid {
