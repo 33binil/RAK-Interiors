@@ -2996,7 +2996,7 @@ html.hero-hold body {
 .nits-curations-rail {
   display: flex;
   gap: 28px;
-  align-items: center;
+  align-items: flex-start;
   width: max-content;
   will-change: transform;
 }
@@ -3040,6 +3040,7 @@ html.hero-hold body {
 }
 
 .nits-curation-sub {
+  display: block;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3062,6 +3063,8 @@ html.hero-hold body {
   font-family: var(--font-display);
   font-size: 15px;
   color: var(--color-secondary);
+  /* centred on the 16:10 images (390px wide → 244px tall) */
+  margin-top: 37px;
   margin-left: 16px;
   margin-right: 48px;
   transition: var(--transition-smooth);
@@ -3169,6 +3172,10 @@ html.hero-hold body {
 @media (max-width: 1024px) {
   .nits-curation-slide {
     width: 310px;
+  }
+
+  .nits-curation-circle-cta {
+    margin-top: 12px;
   }
 
   .nits-dark-band .nits-numbers-grid {
