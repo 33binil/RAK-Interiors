@@ -155,14 +155,14 @@ export default function Home() {
             <div className="nits-craft-media">
               <div className="nits-figure-main">
                 <img
-                  src="/images/craft-main.jpg"
+                  src="/images/portfolio/lakshmanan/img 13.webp"
                   alt="RAK Interiors bespoke living room with custom sofa and statement lighting"
                   className="nits-cover-img"
                 />
               </div>
               <div className="nits-figure-inset">
                 <img
-                  src="/images/craft-inset.jpg"
+                  src="/images/portfolio/lakshmanan/img 35.webp"
                   alt="RAK Interiors modular kitchen and illuminated crockery display"
                   className="nits-cover-img"
                 />

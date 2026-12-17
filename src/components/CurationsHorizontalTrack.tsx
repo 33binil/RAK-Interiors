@@ -18,10 +18,39 @@ export default function CurationsHorizontalTrack({
   works,
 }: CurationsHorizontalTrackProps) {
   const trackRef = useRef<HTMLElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
+  // How far the rail must travel, in px, for its last item to reach the
+  // right edge with the same margin it starts with on the left
+  const [travel, setTravel] = useState(0);
 
   useEffect(() => {
     let rafId: number | null = null;
+
+    const measure = () => {
+      const viewport = viewportRef.current;
+      const rail = railRef.current;
+      if (!viewport || !rail) return;
+      const inset = parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
+      const visible = viewport.clientWidth - inset * 2;
+      // positions inside the rail (the rail's own transform cancels out)
+      const railLeft = rail.getBoundingClientRect().left;
+      const slides = rail.querySelectorAll<HTMLElement>(".nits-curation-slide");
+      const lastSlide = slides[slides.length - 1];
+      const cta = rail.querySelector<HTMLElement>(".nits-curation-circle-cta");
+      if (!lastSlide) return;
+      const slideBox = lastSlide.getBoundingClientRect();
+      const slideLeft = slideBox.left - railLeft;
+      let end = slideBox.right - railLeft;
+      // Finish on the circle when it fits on screen beside the last card;
+      // on a phone it does not, so finish with the last card in full view
+      if (cta) {
+        const ctaRight = cta.getBoundingClientRect().right - railLeft;
+        if (ctaRight - slideLeft <= visible) end = ctaRight;
+      }
+      setTravel(Math.max(0, end - visible));
+    };
 
     const update = () => {
       const el = trackRef.current;
@@ -44,18 +73,30 @@ export default function CurationsHorizontalTrack({
       });
     };
 
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    // widths change as the images load and with the viewport
+    const ro = new ResizeObserver(measure);
+    if (railRef.current) ro.observe(railRef.current);
+    if (viewportRef.current) ro.observe(viewportRef.current);
+
+    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
+      ro.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
-  // Translate horizontal strip smoothly from 0% to -42% as user scrolls
-  const translateX = -(progress * 42);
+  // Slide the strip from its start to its last item as the user scrolls
+  const translateX = -(progress * travel);
 
   return (
     <section
@@ -85,11 +126,12 @@ export default function CurationsHorizontalTrack({
           </div>
         </div>
 
-        <div className="nits-curations-viewport">
+        <div className="nits-curations-viewport" ref={viewportRef}>
           <div
             className="nits-curations-rail"
+            ref={railRef}
             style={{
-              transform: `translate3d(${translateX.toFixed(2)}%, 0, 0)`,
+              transform: `translate3d(${translateX.toFixed(1)}px, 0, 0)`,
             }}
           >
             {works.map((work) => (
