@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Img from "@/components/Img";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -392,7 +393,8 @@ export default function AboutExperience() {
       {/* ================= HERO ================= */}
       <section className="ab-hero" aria-labelledby="ab-hero-title">
         <div className="ab-hero-card">
-          <img
+          <Img
+            priority
             className="ab-hero-img"
             src="/images/turnkey-solutions.jpg"
             alt="Bespoke walnut display joinery by RAK Interiors"
@@ -515,7 +517,7 @@ export default function AboutExperience() {
             >
               <div className="ab-mosaic-frame">
                 <div className="ab-mosaic-media">
-                  <img src={m.src} alt={m.caption} loading="lazy" />
+                  <Img src={m.src} alt={m.caption} sizes="(max-width: 760px) 100vw, 40vw" />
                 </div>
                 <figcaption>{m.caption}</figcaption>
               </div>
@@ -525,7 +527,7 @@ export default function AboutExperience() {
 
         <div className="ab-wide">
           <div className="ab-wide-frame">
-            <img
+            <Img
               className="ab-wide-img"
               src={WIDE_IMAGE}
               alt="Warm timber-panelled living room by RAK Interiors"

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 
 interface PracticeNumbersBandProps {
   images: string[];
@@ -38,8 +39,9 @@ export default function PracticeNumbersBand({
             className={`nits-gallery-cell ${visible ? "revealed" : ""}`}
             style={{ transitionDelay: `${idx * 90}ms` }}
           >
-            <img
+            <Img
               src={src}
+              sizes="(max-width: 768px) 100vw, 25vw"
               alt={`RAK Interiors detail ${idx + 1}`}
               className="nits-cover-img"
               loading="lazy"

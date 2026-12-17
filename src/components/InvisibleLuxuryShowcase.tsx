@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 
 const LUXURY_ITEMS = [
   {
@@ -131,9 +132,10 @@ export default function InvisibleLuxuryShowcase() {
       <div className="nits-luxury-sticky">
         {/* Background Crossfade Scenes */}
         {SCENES.map((src, idx) => (
-          <img
+          <Img
             key={src}
             src={src}
+            loading="eager"
             alt="RAK Interiors architectural detail"
             className={`nits-luxury-bg ${
               currentItem.scene === idx ? "active" : ""

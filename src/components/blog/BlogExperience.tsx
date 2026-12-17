@@ -132,8 +132,8 @@ export default function BlogExperience() {
           { clipPath: "inset(0% 0% 100% 0% round 18px)" },
           {
             clipPath: "inset(0% 0% 0% 0% round 18px)",
-            duration: 1.5,
-            ease: "power4.inOut",
+            duration: 0.9,
+            ease: "power3.out",
             scrollTrigger: { trigger: media, start: "top 85%" },
           }
         );
@@ -219,7 +219,7 @@ export default function BlogExperience() {
                   alt={coverFor(featured.slug).alt}
                   fill
                   sizes="(max-width: 900px) 100vw, 58vw"
-                  loading="eager"
+                  preload
                 />
               </div>
               <div className="bl-feature-body">

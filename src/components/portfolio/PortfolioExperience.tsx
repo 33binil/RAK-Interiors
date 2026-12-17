@@ -1,6 +1,7 @@
 "use client";
 
 import React, { startTransition, useCallback, useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
@@ -239,7 +240,7 @@ export default function PortfolioExperience({ projects }: Props) {
       <section className="ab-hero" aria-labelledby="pf-hero-title">
 
         <div className="ab-hero-card">
-          <img className="ab-hero-img" src={HERO_IMAGE} alt="Lit display joinery and media wall by RAK Interiors" />
+          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Lit display joinery and media wall by RAK Interiors" />
           <div className="ab-hero-scrim" aria-hidden="true" />
           <div className="container ab-hero-content">
             <span className="ab-eyebrow ab-eyebrow--light">

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { INTERIORS_CATEGORIES } from "@/data/sitemap";
+import Img from "@/components/Img";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -47,7 +48,9 @@ export default function SiteHeader() {
     >
       <div className="nav-container">
         <Link href="/" className="brand-logo" aria-label="RAK Interiors UAE Homepage" onClick={closeMenus}>
-          <img
+          <Img
+            priority
+            sizes="96px"
             src="/images/rak-logo.png"
             alt="RAK Interiors"
             className="brand-logo-img"
