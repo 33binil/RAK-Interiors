@@ -320,13 +320,6 @@ export default function HomeHero() {
         <span className="hh-outro-cue">Scroll to explore</span>
       </div>
 
-      <Img
-        sizes="(max-width: 768px) 110px, 170px"
-        loading="eager"
-        src="/images/rak-logo.png"
-        alt="RAK Interiors ISO 9001:2015 Certified"
-        className="nits-hero-logo"
-      />
     </section>
   );
 }
