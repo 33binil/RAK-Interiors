@@ -14,11 +14,10 @@ import Img from "@/components/Img";
 */
 
 /*
-  hero-smooth.mp4 is hero.mp4 slowed to 5.5 s with motion-interpolated
-  frames at 60 fps and 1080p, so it plays smoothly at normal speed.
-  Slowing the 30 fps original in the browser showed only ~16 fps.
-  Browsers cannot play video backwards smoothly, so hero-smooth-reverse.mp4
-  holds the same frames in reverse order and is shown while rewinding.
+  hero.mp4 is a 1080p, 5.5 s web encode (no audio, a keyframe every second
+  so seeking stays smooth). Browsers cannot play video backwards smoothly,
+  so hero-reverse.mp4 holds the same frames in reverse order and is shown
+  while rewinding.
 */
 const FAILSAFE_MS = 9000; // never hold the page longer than this
 
@@ -242,7 +241,7 @@ export default function HomeHero() {
       <video
         ref={videoRef}
         className="nits-hero-video"
-        src="/videos/hero-smooth.mp4#t=0.001"
+        src="/videos/hero.mp4#t=0.001"
         muted
         playsInline
         preload="auto"
@@ -251,7 +250,7 @@ export default function HomeHero() {
       <video
         ref={reverseRef}
         className="nits-hero-video hh-video-reverse"
-        src="/videos/hero-smooth-reverse.mp4"
+        src="/videos/hero-reverse.mp4"
         muted
         playsInline
         preload="none"
