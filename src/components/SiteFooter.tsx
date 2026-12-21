@@ -36,6 +36,21 @@ export default function SiteFooter() {
               </p>
             </div>
             <div className="nits-footer-col">
+              <span className="nits-footer-label">Ras Al Khaimah</span>
+              <ul>
+                <li>Post Box No. 16111</li>
+                <li>Ras Al Khaimah, UAE</li>
+                <li>
+                  <a href="tel:+971501308243">+971 50 130 8243</a>
+                </li>
+                <li>
+                  <a href="mailto:marketing@rakinteriors.com">
+                    marketing@rakinteriors.com
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="nits-footer-col">
               <span className="nits-footer-label">Connect</span>
               <ul>
                 <li>

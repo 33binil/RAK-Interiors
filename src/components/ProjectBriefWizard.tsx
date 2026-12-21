@@ -491,13 +491,42 @@ export default function ProjectBriefWizard({
                 Building 04, Design District (d3), Dubai, UAE
               </span>
             </div>
+          </div>
+          <div className="nits-direct-row nits-direct-row--rak">
+            <div className="nits-direct-col">
+              <span className="nits-direct-label">RAS AL KHAIMAH</span>
+              <span className="nits-direct-val">
+                Post Box No. 16111, Ras Al Khaimah, UAE
+              </span>
+            </div>
+            <div className="nits-direct-col">
+              <span className="nits-direct-label">TELEPHONE</span>
+              <a className="nits-direct-val" href="tel:+971501308243">
+                +971 50 130 8243
+              </a>
+            </div>
+            <div className="nits-direct-col">
+              <span className="nits-direct-label">EMAIL</span>
+              <a
+                className="nits-direct-val"
+                href="mailto:marketing@rakinteriors.com"
+              >
+                marketing@rakinteriors.com
+              </a>
+            </div>
+          </div>
+          <div className="nits-direct-actions">
             <a
               href="https://wa.me/97148209000"
               target="_blank"
               rel="noopener noreferrer"
               className="nits-whatsapp-btn"
             >
-              MESSAGE ON WHATSAPP →
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z" />
+                <path d="M9 9.5c.3 1.8 2.2 3.8 4.5 4.5l1.2-1.2 1.8.8" />
+              </svg>
+              MESSAGE ON WHATSAPP <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
