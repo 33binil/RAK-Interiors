@@ -29,14 +29,14 @@ const WIDE_IMAGE = `${P}/SANAL_JOY/Artboard 10.webp`;
 const AUDIENCES = [
   {
     href: "/interiors/residential",
-    image: `${P}/SANAL_JOY/Artboard 14.webp`,
+    image: `${P}/Anooja_anoop/NOV_6671.webp`,
     position: "78% 50%",
     tags: "Villas · Apartments · Penthouses · Townhouses",
     title: "Residential interiors",
   },
   {
     href: "/interiors/commercial",
-    image: `${P}/Rajesh_Divya/NOV_0153.webp`,
+    image: `${P}/Neethu/NOV_8991.webp`,
     position: "50% 50%",
     tags: "Offices · Retail · Restaurants · Hotels · Salons",
     title: "Commercial interiors",
