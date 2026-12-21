@@ -24,7 +24,7 @@ const SERVICE_IMAGES: Record<string, string> = {
 };
 
 const HERO_IMAGE = `${P}/lakshmanan/img 14.webp`;
-const WIDE_IMAGE = `${P}/SANAL_JOY/Artboard 10.webp`;
+const WIDE_IMAGE = `${P}/Renjish_Antony/NOV_3064.webp`;
 
 const AUDIENCES = [
   {
