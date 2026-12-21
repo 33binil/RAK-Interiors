@@ -494,12 +494,6 @@ export default function ProjectBriefWizard({
           </div>
           <div className="nits-direct-row nits-direct-row--rak">
             <div className="nits-direct-col">
-              <span className="nits-direct-label">RAS AL KHAIMAH</span>
-              <span className="nits-direct-val">
-                Post Box No. 16111, Ras Al Khaimah, UAE
-              </span>
-            </div>
-            <div className="nits-direct-col">
               <span className="nits-direct-label">TELEPHONE</span>
               <a className="nits-direct-val" href="tel:+971501308243">
                 +971 50 130 8243
@@ -513,6 +507,12 @@ export default function ProjectBriefWizard({
               >
                 marketing@rakinteriors.com
               </a>
+            </div>
+            <div className="nits-direct-col">
+              <span className="nits-direct-label">ADDRESS</span>
+              <span className="nits-direct-val">
+                Post Box No. 16111, Ras Al Khaimah, UAE
+              </span>
             </div>
           </div>
           <div className="nits-direct-actions">
