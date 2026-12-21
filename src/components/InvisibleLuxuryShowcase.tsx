@@ -136,7 +136,7 @@ export default function InvisibleLuxuryShowcase() {
             key={src}
             src={src}
             loading="eager"
-            alt="RAK Interiors architectural detail"
+            alt="RAK Interiors interior design detail"
             className={`nits-luxury-bg ${
               currentItem.scene === idx ? "active" : ""
             }`}
@@ -144,7 +144,7 @@ export default function InvisibleLuxuryShowcase() {
         ))}
         <div className="nits-luxury-scrim" aria-hidden="true" />
 
-        {/* Architectural Callout Annotation */}
+        {/* Interior Design Callout Annotation */}
         {!showClosingQuote && (
           <div
             className="nits-luxury-callout"

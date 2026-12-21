@@ -9,7 +9,7 @@ import { ABOUT_RAK_SECTIONS } from "@/data/sitemap";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_WORDS = ["Architecture,", "craft", "&", "manufacturing."];
+const HERO_WORDS = ["Interior", "design,", "craft", "&", "manufacturing."];
 
 const STATEMENT =
   "A RAK interior is one where nothing feels accidental. Every material has a purpose, every joint is resolved, and the workshop that drew it is the workshop that builds it.";
@@ -408,7 +408,7 @@ export default function AboutExperience() {
             </span>
             <h1 id="ab-hero-title" className="ab-hero-title">
               <span className="ab-hero-kicker">
-                About RAK Interiors — interior architecture &amp; turnkey fit-out in the UAE
+                About RAK Interiors — interior design &amp; turnkey fit-out in the UAE
               </span>{" "}
               {HERO_WORDS.map((w, i) => (
                 <React.Fragment key={i}>
@@ -447,7 +447,7 @@ export default function AboutExperience() {
               Who we are
             </span>
             <h2 className="ab-display">
-              {splitWords("Interior architecture,")}
+              {splitWords("Interior design,")}
               <br />
               {splitWords("technical depth,")}
               <br />

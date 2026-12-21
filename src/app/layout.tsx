@@ -19,16 +19,16 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "RAK Interiors | Bespoke Luxury Architectural Interior Design",
+  title: "RAK Interiors | Bespoke Luxury Interior Design",
   description:
     "RAK Interiors conceives tailored residential and commercial sanctuaries, combining pure spatial geometry, noble tactile materials, and warm antique accents into spaces of enduring serenity.",
   keywords: [
     "luxury interior design",
     "RAK Interiors",
-    "architectural interiors",
+    "interior design",
     "penthouse interior design",
     "bespoke joinery",
-    "Dubai interior architects",
+    "Dubai interior designers",
   ],
 };
 

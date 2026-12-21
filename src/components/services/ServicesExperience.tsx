@@ -535,7 +535,7 @@ export default function ServicesExperience() {
 
             <div className="ab-hero-bottom">
               <p className="ab-hero-desc">
-                Eight integrated architectural and fit-out disciplines delivered
+                Eight integrated interior design and fit-out disciplines delivered
                 under one roof — designed, engineered and built by the same team.
               </p>
               <div className="ab-hero-actions">

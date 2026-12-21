@@ -187,7 +187,7 @@ export default function BlogExperience() {
             {splitWords("and the workshop.")}
           </h1>
           <p className="bl-hero-desc">
-            Insights on residential interior architecture, turnkey UAE fit-out,
+            Insights on residential interior design, turnkey UAE fit-out,
             lighting design and tactile materiality from our studio.
           </p>
 

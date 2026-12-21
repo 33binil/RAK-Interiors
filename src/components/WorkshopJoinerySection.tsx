@@ -60,7 +60,7 @@ export default function WorkshopJoinerySection() {
               }}
               loading="lazy"
             />
-            {/* Animated architectural joinery frame lines */}
+            {/* Animated interior design joinery frame lines */}
             <div
               className="nits-joinery-guide-top"
               style={{
