@@ -333,12 +333,12 @@ export default function ServicesExperience() {
             scrollTrigger: {
               trigger: ".sv-statement",
               start: "top top",
-              end: "+=100%",
+              end: "+=110%",
               pin: true,
               scrub: 0.6,
             },
           })
-          .to(root.querySelectorAll(".sv-statement .ab-stmt-word"), {
+          .to(root.querySelectorAll(".sv-statement .ab-stmt-word.is-gold"), {
             color: "#2B2621",
             stagger: 0.12,
             ease: "none",
