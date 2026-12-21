@@ -2227,10 +2227,26 @@ html.hero-hold body {
 }
 
 .nits-direct-row {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr 1.6fr auto;
+  display: flex;
+  justify-content: space-between;
   gap: 24px;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.nits-direct-row + .nits-direct-row {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(244, 239, 230, 0.12);
+}
+
+.nits-direct-col a.nits-direct-val {
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+.nits-direct-col a.nits-direct-val:hover {
+  color: #c9a15b;
 }
 
 .nits-direct-col {
@@ -2248,10 +2264,15 @@ html.hero-hold body {
 .nits-direct-val {
   font-size: 15px;
   color: #ffffff;
+  overflow-wrap: anywhere;
 }
 
 .nits-whatsapp-btn {
-  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(244, 239, 230, 0.24);
   color: #ffffff;
   font-size: 10px;
@@ -2261,9 +2282,28 @@ html.hero-hold body {
   transition: var(--transition-smooth);
 }
 
+.nits-whatsapp-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .nits-whatsapp-btn:hover {
   border-color: #c9a15b;
   color: #c9a15b;
+  background: rgba(201, 161, 91, 0.08);
+}
+
+.nits-direct-actions {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(244, 239, 230, 0.12);
+  display: flex;
+  justify-content: center;
 }
 
 /* 17. Dark Editorial Footer */
@@ -2310,7 +2350,7 @@ html.hero-hold body {
 
 .nits-footer-cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 28px;
 }
 
@@ -2390,7 +2430,7 @@ html.hero-hold body {
   }
 
   .nits-direct-row {
-    grid-template-columns: 1fr 1fr;
+    flex-wrap: wrap;
   }
 
   .nits-footer-cols {
@@ -2400,8 +2440,21 @@ html.hero-hold body {
 
 @media (max-width: 768px) {
   .nits-wizard-cards,
-  .nits-direct-row,
   .nits-footer-cols {
     grid-template-columns: 1fr;
+  }
+
+  .nits-direct-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nits-direct-actions {
+    justify-content: stretch;
+  }
+
+  .nits-direct-actions .nits-whatsapp-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
