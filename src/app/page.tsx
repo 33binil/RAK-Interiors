@@ -14,6 +14,7 @@ import PracticeNumbersBand from "@/components/PracticeNumbersBand";
 import ProjectBriefWizard from "@/components/ProjectBriefWizard";
 import HomeGsapAnimator from "@/components/HomeGsapAnimator";
 import HomeHero from "@/components/HomeHero";
+import ConsultantModal from "@/components/ConsultantModal";
 import { BLOG_POSTS } from "@/data/sitemap";
 
 const FOUR_WAYS = [
@@ -28,7 +29,7 @@ const FOUR_WAYS = [
     eyebrow: "END-TO-END HASSLE-FREE",
     title: "Turnkey Solutions",
     href: "/services#turnkey-interior-solutions",
-    image: "/images/turnkey-solutions.jpg",
+    image: "/images/portfolio/Hima/DSC05692.webp",
   },
   {
     eyebrow: "MODULAR & BESPOKE",
@@ -133,6 +134,7 @@ export default function Home() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [consultantOpen, setConsultantOpen] = useState(false);
 
   const handleBriefSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -156,7 +158,7 @@ export default function Home() {
             <div className="nits-craft-media">
               <div className="nits-figure-main">
                 <Img
-                  src="/images/portfolio/lakshmanan/img 13.webp"
+                  src="/images/portfolio/lakshmanan/img 10.webp"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   alt="RAK Interiors bespoke living room with custom sofa and statement lighting"
                   className="nits-cover-img"
@@ -224,10 +226,15 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* OUR WORK CYCLE Section on the Home page */}
               <div className="nits-craft-cta">
-                <a href="#process" className="nits-outline-btn">
-                  OUR WORK CYCLE <span aria-hidden="true">→</span>
-                </a>
+                <button
+                  type="button"
+                  className="nits-outline-btn"
+                  onClick={() => setConsultantOpen(true)}
+                >
+                  TALK TO CONSULTANT <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
           </div>
@@ -468,6 +475,9 @@ export default function Home() {
       </main>
 
       <SiteFooter />
+      {consultantOpen && (
+        <ConsultantModal onClose={() => setConsultantOpen(false)} />
+      )}
       </div>
     </HomeGsapAnimator>
   );
