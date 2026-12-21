@@ -35,7 +35,7 @@ const FOUR_WAYS = [
     eyebrow: "MODULAR & BESPOKE",
     title: "Kitchens & Wardrobes",
     href: "/interiors/residential",
-    image: "/images/kitchens-wardrobes.jpg",
+    image: "/images/portfolio/khalid/22.webp",
   },
   {
     eyebrow: "1,00,000 SQ.FT FACTORY",
