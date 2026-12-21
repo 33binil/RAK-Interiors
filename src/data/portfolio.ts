@@ -36,7 +36,7 @@ const FEATURED_ORDER = [
 const OVERRIDES: Record<string, Partial<Pick<PortfolioProject, "title" | "meta">> & { cover?: string }> = {
   lakshmanan: { cover: "img 14.webp" },
   gireesh_chandran: { cover: "NOV_0134.webp" },
-  Rajesh_Divya: { cover: "NOV_0119.webp" },
+  Rajesh_Divya: { cover: "NOV_0086.webp" },
   Dr_Deepak: { title: "Dr. Deepak Residence", cover: "NOV_6395.JPG.webp" },
   AGI_AGUSTINE: { title: "Agi Agustine Residence" },
 };
