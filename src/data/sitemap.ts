@@ -223,7 +223,7 @@ export const ABOUT_RAK_SECTIONS: AboutSectionItem[] = [
     title: "Our Story",
     subtitle: "Founded in 2011",
     description:
-      "Established with a commitment to quiet interior design and honest craftsmanship, our studio has grown from a boutique design practice into a full-service UAE atelier delivering 350+ bespoke spaces.",
+      "Established in India in 2011, RAK Interiors began its journey with its headquarters in Kochi, Kerala. Over the years, we have grown into a trusted interior design and execution company, delivering thoughtfully crafted home interiors across Kerala, Karnataka and Tamil Nadu. Building on our strong presence across South India, we have now expanded our horizons to the UAE, bringing our expertise, craftsmanship and commitment to creating exceptional living spaces to a wider audience.",
   },
   {
     slug: "our-expertise",
