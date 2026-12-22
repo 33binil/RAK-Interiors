@@ -16,7 +16,7 @@ export const INTERIORS_CATEGORIES: SitemapCategory[] = [
     title: "Residential Interiors",
     href: "/interiors/residential",
     description:
-      "Bespoke private residences across the UAE crafted with architectural clarity, tactile materials, and serene spatial flow.",
+      "Bespoke private residences across the UAE crafted with interior design clarity, tactile materials, and serene spatial flow.",
     items: [
       {
         label: "Villa Interiors",
@@ -46,7 +46,7 @@ export const INTERIORS_CATEGORIES: SitemapCategory[] = [
         label: "Full Home Interiors",
         slug: "full-home-interiors",
         description:
-          "End-to-end architectural and interior execution from concept boards through white-glove turnkey handover.",
+          "End-to-end interior design and execution from concept boards through white-glove turnkey handover.",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const INTERIORS_CATEGORIES: SitemapCategory[] = [
         label: "Office Interiors",
         slug: "office-interiors",
         description:
-          "Executive workspaces balancing acoustic privacy, collaborative lounges, and ergonomic architectural precision.",
+          "Executive workspaces balancing acoustic privacy, collaborative lounges, and ergonomic interior design precision.",
       },
       {
         label: "Retail Interiors",
@@ -110,9 +110,9 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "interior-design",
     title: "Interior Design",
     description:
-      "Holistic concept development and architectural interior direction tailored to each client's lifestyle or brand identity.",
+      "Holistic concept development and interior design direction tailored to each client's lifestyle or brand identity.",
     points: [
-      "Concept Direction & Mood Architecture",
+      "Concept Direction & Interior Design Mood",
       "Custom Furniture & Millwork Design",
       "Art & Styling Curation",
     ],
@@ -124,7 +124,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     description:
       "Disciplined zoning, circulation mapping, and volumetric optimization to unlock the full potential of every floor plan.",
     points: [
-      "Architectural Layout & Zoning",
+      "Interior Design Layout & Zoning",
       "Circulation & Sightline Studies",
       "Ergonomic & Functional Optimization",
     ],
@@ -170,7 +170,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "lighting-design",
     title: "Lighting Design",
     description:
-      "Layered architectural, concealed, and decorative lighting schemes calibrated for circadian comfort and visual drama.",
+      "Layered interior design, concealed, and decorative lighting schemes calibrated for circadian comfort and visual drama.",
     points: [
       "Concealed Cove & Perimeter Lighting",
       "DALI & Smart Scene Integration",
@@ -214,16 +214,16 @@ export const ABOUT_RAK_SECTIONS: AboutSectionItem[] = [
   {
     slug: "about-us",
     title: "About Us",
-    subtitle: "UAE Architectural Interior Studio",
+    subtitle: "UAE Interior Design Studio",
     description:
-      "RAK Interiors UAE is a multidisciplinary interior architecture and turnkey fit-out studio creating serene residential and commercial spaces across Dubai, Abu Dhabi, and the wider Emirates.",
+      "RAK Interiors UAE is a multidisciplinary interior design and turnkey fit-out studio creating serene residential and commercial spaces across Dubai, Abu Dhabi, and the wider Emirates.",
   },
   {
     slug: "our-story",
     title: "Our Story",
     subtitle: "Founded in 2011",
     description:
-      "Established with a commitment to architectural restraint and honest craftsmanship, our studio has grown from a boutique design practice into a full-service UAE atelier delivering 350+ bespoke spaces.",
+      "Established in India in 2011, RAK Interiors began its journey with its headquarters in Kochi, Kerala. Over the years, we have grown into a trusted interior design and execution company, delivering thoughtfully crafted home interiors across Kerala, Karnataka and Tamil Nadu. Building on our strong presence across South India, we have now expanded our horizons to the UAE, bringing our expertise, craftsmanship and commitment to creating exceptional living spaces to a wider audience.",
   },
   {
     slug: "our-expertise",
@@ -235,9 +235,9 @@ export const ABOUT_RAK_SECTIONS: AboutSectionItem[] = [
   {
     slug: "our-team",
     title: "Our Team",
-    subtitle: "Architects, Designers & Site Engineers",
+    subtitle: "Interior Designers & Site Engineers",
     description:
-      "Our studio brings together principal interior architects, 3D visualizers, MEP coordinators, and dedicated project managers who oversee every millimeter on site.",
+      "Our studio brings together principal interior designers, 3D visualizers, MEP coordinators, and dedicated project managers who oversee every millimeter on site.",
   },
   {
     slug: "our-manufacturing",
@@ -284,7 +284,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "layered-lighting-hospitality",
     category: "LIGHTING DESIGN",
     date: "SEPTEMBER 2026",
-    title: "The Architecture of Shadow: Layered Lighting for Penthouses & Salons",
+    title: "The Interior Design of Shadow: Layered Lighting for Penthouses & Salons",
     excerpt:
       "Balancing concealed perimeter coves, warm 2700K accents, and daylight glare control for effortless day-to-night ambience.",
   },

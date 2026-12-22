@@ -7,7 +7,7 @@ import AboutExperience from "@/components/about/AboutExperience";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "About RAK Interiors | Architecture, Craft & Manufacturing",
+  title: "About RAK Interiors | Interior Design, Craft & Manufacturing",
   description:
     "Discover RAK Interiors' story, design expertise, multidisciplinary team, in-house manufacturing, and why discerning UAE clients partner with us.",
 };

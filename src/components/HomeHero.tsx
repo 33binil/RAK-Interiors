@@ -23,7 +23,7 @@ const FAILSAFE_MS = 9000; // never hold the page longer than this
 
 // Shown between these fractions of the film
 const CAPTIONS = [
-  { from: 0.04, to: 0.34, text: ["It starts with", "the architecture."] },
+  { from: 0.04, to: 0.34, text: ["It starts with", "the interior design."] },
   { from: 0.4, to: 0.64, text: ["Then the way", "you arrive."] },
   { from: 0.72, to: 0.97, text: ["And every room", "you live in."] },
 ];
