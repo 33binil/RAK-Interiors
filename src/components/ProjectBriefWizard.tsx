@@ -474,24 +474,6 @@ export default function ProjectBriefWizard({
             are happy to look at drawings, photographs or a floor plan before
             you commit to anything.
           </p>
-          <div className="nits-direct-row">
-            <div className="nits-direct-col">
-              <span className="nits-direct-label">TELEPHONE</span>
-              <span className="nits-direct-val">+971 4 820 9000</span>
-            </div>
-            <div className="nits-direct-col">
-              <span className="nits-direct-label">EMAIL</span>
-              <span className="nits-direct-val">
-                inquiries@rakinteriors.com
-              </span>
-            </div>
-            <div className="nits-direct-col">
-              <span className="nits-direct-label">STUDIO</span>
-              <span className="nits-direct-val">
-                Building 04, Design District (d3), Dubai, UAE
-              </span>
-            </div>
-          </div>
           <div className="nits-direct-row nits-direct-row--rak">
             <div className="nits-direct-col">
               <span className="nits-direct-label">TELEPHONE</span>
