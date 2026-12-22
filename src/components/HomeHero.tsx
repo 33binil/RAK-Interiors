@@ -17,7 +17,8 @@ import Img from "@/components/Img";
   hero.mp4 is a 1080p, 5.5 s web encode (no audio, a keyframe every second
   so seeking stays smooth). Browsers cannot play video backwards smoothly,
   so hero-reverse.mp4 holds the same frames in reverse order and is shown
-  while rewinding.
+  while rewinding. Small screens use the 9:16 hero_mobile.mp4 and its
+  reversed copy hero_mobile_reverse.mp4.
 */
 const FAILSAFE_MS = 9000; // never hold the page longer than this
 
@@ -241,21 +242,33 @@ export default function HomeHero() {
       <video
         ref={videoRef}
         className="nits-hero-video"
-        src="/videos/hero.mp4#t=0.001"
         muted
         playsInline
         preload="auto"
         aria-hidden="true"
-      />
+      >
+        <source
+          media="(max-width: 768px)"
+          src="/videos/hero_mobile.mp4#t=0.001"
+          type="video/mp4"
+        />
+        <source src="/videos/hero.mp4#t=0.001" type="video/mp4" />
+      </video>
       <video
         ref={reverseRef}
         className="nits-hero-video hh-video-reverse"
-        src="/videos/hero-reverse.mp4"
         muted
         playsInline
         preload="none"
         aria-hidden="true"
-      />
+      >
+        <source
+          media="(max-width: 768px)"
+          src="/videos/hero_mobile_reverse.mp4"
+          type="video/mp4"
+        />
+        <source src="/videos/hero-reverse.mp4" type="video/mp4" />
+      </video>
       <div className="hh-scrim" aria-hidden="true" />
 
       {/* Before scrolling: who we are */}
