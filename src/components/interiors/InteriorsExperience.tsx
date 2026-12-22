@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const P = "/images/portfolio";
 const HERO_IMAGE = `${P}/Renjish_Antony/NOV_3064.webp`;
-const WIDE_IMAGE = `${P}/khalid/25.webp`;
+const WIDE_IMAGE = `${P}/khalid/16.webp`;
 
 /* Imagery and short labels for the two divisions, in INTERIORS_CATEGORIES order */
 const DIVISION_MEDIA = [
