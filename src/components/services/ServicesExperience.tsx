@@ -328,17 +328,19 @@ export default function ServicesExperience() {
         });
 
         /* 4. Statement (pinned word reveal) */
+        // Only the gold words change colour: including the already-dark ones
+        // would leave most of the pinned scroll with nothing visibly happening.
         gsap
           .timeline({
             scrollTrigger: {
               trigger: ".sv-statement",
               start: "top top",
-              end: "+=110%",
+              end: "+=70%",
               pin: true,
               scrub: 0.6,
             },
           })
-          .to(root.querySelectorAll(".sv-statement .ab-stmt-word"), {
+          .to(root.querySelectorAll(".sv-statement .ab-stmt-word.is-gold"), {
             color: "#2B2621",
             stagger: 0.12,
             ease: "none",
