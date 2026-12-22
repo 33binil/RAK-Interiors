@@ -24,19 +24,7 @@ export default function SiteFooter() {
 
           <div className="nits-footer-cols">
             <div className="nits-footer-col">
-              <span className="nits-footer-label">Studio</span>
-              <p>
-                Building 04, Design District (d3), Dubai, United Arab Emirates
-              </p>
-            </div>
-            <div className="nits-footer-col">
-              <span className="nits-footer-label">Factory</span>
-              <p>
-                RAK Interiors Joinery Workshop, Al Quoz Industrial, Dubai, UAE
-              </p>
-            </div>
-            <div className="nits-footer-col">
-              <span className="nits-footer-label">Ras Al Khaimah</span>
+              <span className="nits-footer-label">ADDRESS</span>
               <ul>
                 <li>Post Box No. 16111</li>
                 <li>Ras Al Khaimah, UAE</li>
@@ -46,28 +34,6 @@ export default function SiteFooter() {
                 <li>
                   <a href="mailto:marketing@rakinteriors.com">
                     marketing@rakinteriors.com
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div className="nits-footer-col">
-              <span className="nits-footer-label">Connect</span>
-              <ul>
-                <li>
-                  <a href="tel:+97148209000">+971 4 820 9000</a>
-                </li>
-                <li>
-                  <a
-                    href="https://wa.me/97148209000"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:inquiries@rakinteriors.com">
-                    inquiries@rakinteriors.com
                   </a>
                 </li>
               </ul>
