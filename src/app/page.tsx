@@ -29,13 +29,13 @@ const FOUR_WAYS = [
     eyebrow: "END-TO-END HASSLE-FREE",
     title: "Turnkey Solutions",
     href: "/services#turnkey-interior-solutions",
-    image: "/images/portfolio/Hima/DSC05692.webp",
+    image: "/images/portfolio/khalid/22.webp",
   },
   {
     eyebrow: "MODULAR & BESPOKE",
     title: "Kitchens & Wardrobes",
     href: "/interiors/residential",
-    image: "/images/portfolio/khalid/22.webp",
+    image: "/images/portfolio/Hima/DSC05692.webp",
   },
   {
     eyebrow: "1,00,000 SQ.FT FACTORY",
