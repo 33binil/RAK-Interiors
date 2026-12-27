@@ -39,7 +39,7 @@ const MOSAIC = [
   },
 ];
 
-const WIDE_IMAGE = "/images/portfolio/RKK_PILLAI/Artboard 1.webp";
+const WIDE_IMAGE = "/images/portfolio/Renjish_Antony/NOV_3064.webp";
 
 const INVISIBLE_LIST = [
   "Considered spatial planning",
@@ -396,8 +396,9 @@ export default function AboutExperience() {
           <Img
             priority
             className="ab-hero-img"
-            src="/images/turnkey-solutions.jpg"
+            src="/images/about.png"
             alt="Bespoke walnut display joinery by RAK Interiors"
+            sizes="(max-width: 760px) 350vw, 100vw"
           />
           <div className="ab-hero-scrim" aria-hidden="true" />
 
@@ -532,6 +533,7 @@ export default function AboutExperience() {
               src={WIDE_IMAGE}
               alt="Warm timber-panelled living room by RAK Interiors"
               loading="lazy"
+              sizes="(max-width: 760px) 250vw, (max-aspect-ratio: 3/2) 190vw, 100vw"
             />
           </div>
         </div>

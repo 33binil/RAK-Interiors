@@ -520,7 +520,7 @@ export default function ServicesExperience() {
       <section className="ab-hero" aria-labelledby="sv-hero-title">
 
         <div className="ab-hero-card">
-          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Marble double-height lobby designed and built by RAK Interiors" />
+          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Marble double-height lobby designed and built by RAK Interiors" sizes="(max-width: 760px) 350vw, 100vw" />
           <div className="ab-hero-scrim" aria-hidden="true" />
 
           <div className="container ab-hero-content">
@@ -678,7 +678,13 @@ export default function ServicesExperience() {
 
         <div className="ab-wide sv-wide">
           <div className="ab-wide-frame">
-            <Img className="ab-wide-img" src={WIDE_IMAGE} alt="Open-plan dining and kitchen by RAK Interiors" loading="lazy" />
+            <Img
+              className="ab-wide-img"
+              src={WIDE_IMAGE}
+              alt="Open-plan dining and kitchen by RAK Interiors"
+              loading="lazy"
+              sizes="(max-width: 760px) 250vw, (max-aspect-ratio: 3/2) 190vw, 100vw"
+            />
           </div>
         </div>
       </section>

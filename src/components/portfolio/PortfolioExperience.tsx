@@ -11,7 +11,7 @@ import type { PortfolioProject } from "@/data/portfolio";
 gsap.registerPlugin(ScrollTrigger);
 
 const PAGE_SIZE = 4;
-const HERO_IMAGE = encodeURI("/images/portfolio/RKK_PILLAI/Artboard 4.webp");
+const HERO_IMAGE = encodeURI("/images/portfolio/gireesh_chandran/NOV_0134.webp");
 
 const STATEMENT =
   "Every project on this page was designed, made and installed by our own team. Nothing was handed over to someone else.";
@@ -240,7 +240,7 @@ export default function PortfolioExperience({ projects }: Props) {
       <section className="ab-hero" aria-labelledby="pf-hero-title">
 
         <div className="ab-hero-card">
-          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Lit display joinery and media wall by RAK Interiors" />
+          <Img priority className="ab-hero-img" src={HERO_IMAGE} alt="Lit display joinery and media wall by RAK Interiors" sizes="(max-width: 760px) 350vw, 100vw" />
           <div className="ab-hero-scrim" aria-hidden="true" />
           <div className="container ab-hero-content">
             <span className="ab-eyebrow ab-eyebrow--light">
