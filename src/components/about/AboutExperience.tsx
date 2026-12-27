@@ -396,7 +396,7 @@ export default function AboutExperience() {
           <Img
             priority
             className="ab-hero-img"
-            src="/images/about.png"
+            src="/images/about.webp"
             alt="Bespoke walnut display joinery by RAK Interiors"
             sizes="(max-width: 760px) 350vw, 100vw"
           />
